@@ -1,0 +1,109 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KinoHub — Zamonaviy Kino Platformasi</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+</head>
+<body>
+  <canvas id="cinemaFxCanvas" aria-hidden="true"></canvas>
+  <div class="cinema-vignette" aria-hidden="true"></div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="brand-badge">▶</div>
+        <span>KinoHub</span>
+      </div>
+
+      <div class="nav-actions" id="authArea">
+        <button class="btn btn-ghost" id="btnLoginModal">Kirish</button>
+        <button class="btn btn-primary" id="btnRegisterModal">Ro'yxatdan o'tish</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Featured Hero -->
+    <section class="hero" id="featuredHero" style="display: none;"></section>
+
+    <!-- Filters -->
+    <section class="filters">
+      <input
+        type="search"
+        id="searchInput"
+        class="input"
+        placeholder="Film nomi yoki qisqa tavsif bo'yicha qidiring..."
+      />
+      <select id="genreFilter" class="select">
+        <option value="">Barcha janrlar</option>
+      </select>
+      <select id="moodFilter" class="select">
+        <option value="">Barcha kayfiyatlar</option>
+      </select>
+      <button class="btn btn-ghost" id="btnWatchlistFilter">★ Saqlanganlar</button>
+    </section>
+
+    <!-- Catalog -->
+    <div class="section-head">
+      <h2 id="catalogTitle">Filmlar katalogi</h2>
+      <span class="count-text" id="movieCount">Yuklanmoqda...</span>
+    </div>
+    <section class="grid" id="movieGrid"></section>
+  </main>
+
+  <!-- Movie Detail Modal -->
+  <div class="modal-backdrop" id="movieModal">
+    <div class="modal">
+      <div class="modal-top">
+        <h3 id="modalMovieTitle">Film nomi</h3>
+        <button class="close-btn" data-close="movieModal" aria-label="Yopish">✕</button>
+      </div>
+      <div id="modalMovieContent"></div>
+    </div>
+  </div>
+
+  <!-- Auth Modal -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal modal-sm">
+      <div class="modal-top">
+        <h3 id="authModalTitle">Tizimga kirish</h3>
+        <button class="close-btn" data-close="authModal" aria-label="Yopish">✕</button>
+      </div>
+
+      <form id="authForm" style="display: grid; gap: 12px;">
+        <div id="nameFieldWrap" style="display: none;">
+          <label for="authName" style="display: block; font-size: 0.85rem; margin-bottom: 4px; color: var(--text-muted);">
+            Ismingiz
+          </label>
+          <input type="text" id="authName" class="input" placeholder="Masalan: Azizbek" maxlength="150" />
+        </div>
+
+        <div>
+          <label for="authUsername" style="display: block; font-size: 0.85rem; margin-bottom: 4px; color: var(--text-muted);">
+            Login (username)
+          </label>
+          <input type="text" id="authUsername" class="input" placeholder="Kamida 3 ta belgi" required />
+        </div>
+
+        <div>
+          <label for="authPassword" style="display: block; font-size: 0.85rem; margin-bottom: 4px; color: var(--text-muted);">
+            Parol
+          </label>
+          <input type="password" id="authPassword" class="input" placeholder="Kamida 6 ta belgi" required />
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="authSubmitBtn">Kirish</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>
